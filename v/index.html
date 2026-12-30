@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video Saver par dekhein</title>
+<meta name="description" content="Ye video Video Saver app mein khulta hai.">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta property="og:title" content="Video Saver par dekhein">
+<meta property="og:description" content="Link dabayein, video app mein khulega.">
+<meta property="og:image" content="https://yogesh0159.github.io/preview.png">
+<link rel="icon" href="/icon.png">
+<style>
+:root{--page:#fff;--card:#f0f4f3;--ink:#10231f;--soft:#4c615b;--brand:#0b6b5b;--on:#fff;--tint:#dceee9}
+@media (prefers-color-scheme:dark){:root{--page:#0e1312;--card:#1b2422;--ink:#e7f1ee;--soft:#a3b8b2;--brand:#63cfb9;--on:#06251f;--tint:#1f3d36}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:17px/1.5 system-ui,-apple-system,Roboto,"Noto Sans",sans-serif}
+main{max-width:480px;margin:0 auto;padding:16px 16px 40px}
+header{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;margin-bottom:16px}
+header img{width:36px;height:36px;border-radius:9px}
+.video{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:var(--card);display:grid;place-items:center}
+.video img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.play{position:relative;width:64px;height:64px;border-radius:50%;background:rgba(0,0,0,.7);display:grid;place-items:center}
+.play::after{content:"";margin-left:5px;border-left:20px solid #fff;border-top:12px solid transparent;border-bottom:12px solid transparent}
+h1{font-size:24px;line-height:1.25;margin:20px 0 6px;text-wrap:balance}
+p{margin:0 0 16px;color:var(--soft)}
+.btn{display:flex;align-items:center;justify-content:center;min-height:54px;padding:12px 18px;border-radius:13px;font-weight:600;text-decoration:none;text-align:center;margin-bottom:10px}
+.main{background:var(--brand);color:var(--on)}
+.quiet{background:var(--tint);color:var(--brand)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+h2{font-size:18px;margin:26px 0 8px}
+ol{margin:0 0 16px;padding-left:22px}
+li{margin-bottom:8px}
+.small{font-size:15px}
+.small a{color:var(--brand)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <header><img src="/icon.png" alt="">Video Saver</header>
+  <div class="video" id="video" hidden><img id="thumb" alt="" hidden><span class="play"></span></div>
+
+  <section id="android">
+    <h1 id="head">Ye video Video Saver app mein khulega</h1>
+    <p>App phone mein nahi hai to pehle use download karein.</p>
+    <a class="btn main" href="https://github.com/yogesh0159/yogesh0159.github.io/releases/latest/download/VideoSaver.apk">App download karein (56 MB)</a>
+    <a class="btn quiet" id="open" hidden>App hai, usme kholein</a>
+    <h2>Install kaise karein</h2>
+    <ol>
+      <li>Download poora hone par <b>VideoSaver.apk</b> kholein.</li>
+      <li>Phone pooche to is browser se install ki ijazat dein.</li>
+      <li>App kholkar apni profile banayein.</li>
+      <li id="again">Is page par wapas aakar <b>App hai, usme kholein</b> dabayein.</li>
+    </ol>
+    <p class="small">Ye app Play Store par nahi hai, isliye phone ek chetavni dikha sakta hai. App usi se lein jis par aapko bharosa ho. Install na ho to
+      <a href="https://github.com/yogesh0159/yogesh0159.github.io/releases/latest/download/VideoSaver-purana-phone.apk">purane phone wali file</a> lein.</p>
+  </section>
+
+  <section id="other" hidden>
+    <h1>Video Saver abhi sirf Android par hai</h1>
+    <p>Is phone ya computer par app nahi chalegi. Video uski apni site par dekh sakte hain.</p>
+    <a class="btn main" id="site" rel="noopener noreferrer" hidden>Video dekhein</a>
+  </section>
+
+  <p class="small"><a href="https://github.com/yogesh0159/yogesh0159.github.io/releases/latest">App ka source code (GPL-3.0)</a></p>
+</main>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var q = new URLSearchParams(location.search), id = q.get('y') || '', link = null;
+  if (/^[\w-]{11}$/.test(id)) {
+    link = 'https://www.youtube.com/watch?v=' + id;
+    var t = $('thumb');
+    t.onload = function () { t.hidden = false; };
+    t.src = 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg';
+  } else {
+    // Sirf aam web link; javascript: jaisa kuch yahan se kabhi nahi khulna chahiye.
+    try {
+      var u = new URL(q.get('u') || '');
+      if ((u.protocol === 'https:' || u.protocol === 'http:') && u.hostname !== location.hostname) link = u.href;
+    } catch (e) {}
+  }
+  $('video').hidden = !link;
+  if (!link) { $('head').textContent = 'Video Saver app'; $('again').hidden = true; }
+
+  if (/Android/i.test(navigator.userAgent)) {
+    if (link) {
+      $('open').hidden = false;
+      $('open').href = 'intent://' + location.host + '/v/' + location.search +
+        '#Intent;scheme=https;package=com.yogesh.videosaver;S.browser_fallback_url=' + encodeURIComponent(location.href.split('#')[0]) + ';end';
+    }
+  } else {
+    $('android').hidden = true;
+    $('other').hidden = false;
+    if (link) {
+      $('site').hidden = false;
+      $('site').href = link;
+      $('site').textContent = new URL(link).hostname.replace(/^www\./, '') + ' par dekhein';
+    }
+  }
+})();
+</script>
+</body>
+</html>

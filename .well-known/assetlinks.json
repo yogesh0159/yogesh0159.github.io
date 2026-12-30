@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.yogesh.videosaver",
+      "sha256_cert_fingerprints": ["FF:E6:5E:2A:78:20:FC:37:A0:D8:63:28:65:F9:15:98:1A:F9:65:32:9C:0A:F1:EC:E9:9E:D9:D1:04:F9:2C:8F"]
+    }
+  }
+]
